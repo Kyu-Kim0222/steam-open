@@ -48,9 +48,13 @@
   if (allowed) {
     document.getElementById("msg").textContent = "스팀 앱으로 여는 중…";
     document.getElementById("hint").textContent = "안 열리면 아래 버튼을 눌러 주세요.";
-    window.addEventListener("blur", function () {
-      setTimeout(function () { window.close(); }, 500);
-    }, { once: true });
+    // 스팀이 열린 뒤 탭 닫기 (항상 허용 상태라 확인 창이 없으므로 잠시 뒤 닫아도 안전)
+    setTimeout(function () {
+      window.close();
+      // 크롬이 닫기를 막은 경우 안내만 바꿈
+      document.getElementById("msg").textContent = "스팀 앱에서 열었어요";
+      document.getElementById("hint").textContent = "이 탭은 닫아도 돼요.";
+    }, 1500);
     location.href = target;
   }
 })();
