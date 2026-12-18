@@ -15,6 +15,7 @@
 <body>
 <main>
   <h1 id="msg">스팀 앱으로 여는 중…</h1>
+  <p>확인 창이 안 보이거나 바로 사라지면 아래 <b>스팀 앱에서 열기</b> 버튼을 눌러 주세요.</p>
   <p id="hint">처음이면 브라우저가 "Steam을 여시겠습니까?" 하고 물어요. <b>항상 허용</b>에 체크해 두면 다음부터 바로 열립니다.</p>
   <p><a class="btn" id="open" href="#">스팀 앱에서 열기</a><a class="btn alt" id="web" href="#">웹에서 보기</a></p>
   <p class="small">스팀 앱이 열렸으면 이 탭은 닫아도 돼요. 안 열렸으면 위 버튼을 눌러 주세요.</p>
@@ -36,8 +37,12 @@
   var target = "steam://openurl/" + web;
   document.getElementById("open").href = target;
   document.getElementById("web").href = web;
-  // 탭을 자동으로 닫지 않음: 브라우저의 "Steam 열기 / 항상 허용" 확인 창이 사라지지 않도록
-  location.href = target;
+  // 탭을 자동으로 닫지 않음: 브라우저의 "Steam 열기 / 항상 허용" 확인 창이 사라지지 않도록.
+  // 페이지가 다 뜬 뒤에 한 번만 자동으로 시도 (로딩 중에 띄우면 확인 창이 바로 닫히는 경우가 있음).
+  // 그래도 안 열리면 "스팀 앱에서 열기" 버튼을 직접 누르면 됨.
+  function launch() { setTimeout(function () { location.href = target; }, 400); }
+  if (document.readyState === "complete") launch();
+  else window.addEventListener("load", launch, { once: true });
 })();
 </script>
 </body>
