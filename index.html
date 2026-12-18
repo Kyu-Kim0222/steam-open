@@ -36,9 +36,8 @@
   var target = "steam://openurl/" + web;
   document.getElementById("open").href = target;
   document.getElementById("web").href = web;
-  // 처음엔 버튼을 직접 눌러야 함: 크롬은 사람이 누르지 않은 실행 요청의 확인 창을 바로 닫아 버림.
-  // 한 번 버튼으로 열어 "항상 허용"을 해 두면(이 브라우저에 기억), 다음부터는 페이지가 뜨자마자
-  // 스팀 앱을 바로 열고, 스팀 앱이 앞으로 나오면 탭도 닫음.
+  // 처음 한 번은 버튼을 직접 눌러 "항상 허용"을 해야 함 (자동 실행 때 뜨는 확인 창은 크롬이 바로 닫아 버림).
+  // 버튼을 한 번 누른 브라우저는 기억해 두었다가, 다음부터는 스팀을 연 뒤 탭도 닫음.
   var KEY = "steamOpenAllowed";
   var allowed = false;
   try { allowed = localStorage.getItem(KEY) === "1"; } catch (e) {}
@@ -55,8 +54,9 @@
       document.getElementById("msg").textContent = "스팀 앱에서 열었어요";
       document.getElementById("hint").textContent = "이 탭은 닫아도 돼요.";
     }, 1500);
-    location.href = target;
   }
+  // 항상 페이지가 뜨자마자 스팀 앱 실행을 시도 ("항상 허용" 해 둔 브라우저면 바로 열림)
+  location.href = target;
 })();
 </script>
 </body>
