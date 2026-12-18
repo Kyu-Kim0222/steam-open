@@ -4,37 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Steam 앱으로 여는 중…</title>
+<title>스팀 앱으로 여는 중…</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-         background: #171a21; color: #c7d5e0; font-family: "Malgun Gothic", sans-serif; text-align: center; }
-  a { display: inline-block; margin: 6px; padding: 10px 18px; border-radius: 4px;
-      background: #2a475e; color: #fff; text-decoration: none; }
-  a.main { background: #4c6b22; }
-  p { color: #8f98a0; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#1b2838; color:#c7d5e0; font:16px/1.5 system-ui, "Malgun Gothic", sans-serif; text-align:center; }
+  a.btn { display:inline-block; margin:8px; padding:10px 18px; border-radius:4px; background:#66c0f4; color:#0b1a26; text-decoration:none; font-weight:600; }
+  a.alt { background:transparent; color:#66c0f4; border:1px solid #66c0f4; }
+  p.small { font-size:13px; opacity:.7; }
 </style>
 </head>
 <body>
 <main>
-  <h2>Steam 앱으로 여는 중…</h2>
-  <p>처음이면 브라우저가 "Steam을 열까요?" 하고 물어요.<br>
-     <b>항상 허용</b>에 체크하면 다음부터는 바로 열려요.</p>
-  <div id="links"></div>
+  <h1 id="msg">스팀 앱으로 여는 중…</h1>
+  <p id="hint">처음이면 브라우저가 "Steam을 여시겠습니까?" 하고 물어요. <b>항상 허용</b>에 체크해 두면 다음부터 바로 열립니다.</p>
+  <p><a class="btn" id="open" href="#">스팀 앱에서 열기</a><a class="btn alt" id="web" href="#">웹에서 보기</a></p>
+  <p class="small">스팀 앱이 열리면 이 탭은 자동으로 닫혀요.</p>
 </main>
 <script>
-  // 디스코드는 http/https 링크만 누를 수 있어서, 이 페이지가 steam:// 주소로 넘겨 준다.
-  const app = new URLSearchParams(location.search).get("app") || "";
-  const links = document.getElementById("links");
-  if (/^\d+$/.test(app)) {
-    const steamUrl = "steam://store/" + app;
-    const webUrl = "https://store.steampowered.com/app/" + app + "/";
-    links.innerHTML =
-      '<a class="main" href="' + steamUrl + '">Steam 앱에서 열기</a>' +
-      '<a href="' + webUrl + '">웹에서 보기</a>';
-    location.href = steamUrl;
-  } else {
-    links.textContent = "잘못된 링크예요.";
+(function () {
+  // 스팀 주소만 허용 (다른 사이트로 넘기는 데 악용되지 않도록)
+  var ALLOWED = /^https:\/\/(store\.steampowered\.com|steamcommunity\.com)\//;
+  var q = new URLSearchParams(location.search);
+  var web = q.get("url") || "";
+  var app = q.get("app") || "";
+  if (/^\d+$/.test(app)) web = "https://store.steampowered.com/app/" + app + "/";
+  if (!ALLOWED.test(web)) {
+    document.getElementById("msg").textContent = "열 수 있는 스팀 링크가 아니에요.";
+    document.getElementById("hint").style.display = "none";
+    document.querySelector("p:nth-of-type(2)").style.display = "none";
+    return;
   }
+  var target = "steam://openurl/" + web;
+  document.getElementById("open").href = target;
+  document.getElementById("web").href = web;
+  window.addEventListener("blur", function () {
+    setTimeout(function () { window.close(); }, 800);  // 스팀 앱이 앞으로 나오면 탭 닫기
+  }, { once: true });
+  location.href = target;
+})();
 </script>
 </body>
 </html>
