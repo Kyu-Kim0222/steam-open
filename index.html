@@ -17,7 +17,7 @@
   <h1 id="msg">스팀 앱으로 여는 중…</h1>
   <p id="hint">처음이면 브라우저가 "Steam을 여시겠습니까?" 하고 물어요. <b>항상 허용</b>에 체크해 두면 다음부터 바로 열립니다.</p>
   <p><a class="btn" id="open" href="#">스팀 앱에서 열기</a><a class="btn alt" id="web" href="#">웹에서 보기</a></p>
-  <p class="small">스팀 앱이 열리면 이 탭은 자동으로 닫혀요.</p>
+  <p class="small">스팀 앱이 열렸으면 이 탭은 닫아도 돼요. 안 열렸으면 위 버튼을 눌러 주세요.</p>
 </main>
 <script>
 (function () {
@@ -36,9 +36,7 @@
   var target = "steam://openurl/" + web;
   document.getElementById("open").href = target;
   document.getElementById("web").href = web;
-  window.addEventListener("blur", function () {
-    setTimeout(function () { window.close(); }, 800);  // 스팀 앱이 앞으로 나오면 탭 닫기
-  }, { once: true });
+  // 탭을 자동으로 닫지 않음: 브라우저의 "Steam 열기 / 항상 허용" 확인 창이 사라지지 않도록
   location.href = target;
 })();
 </script>
